@@ -5,89 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClickAround</title>
 <meta name="description" content="We follow our curiosity and turn ideas into things people can use.">
+<meta property="og:title" content="ClickAround">
+<meta property="og:description" content="Stay curious. Click around.">
+<meta property="og:image" content="https://clickaround.github.io/share.png">
+<meta property="og:url" content="https://clickaround.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <style>
-:root{--bg:#f5f5f3;--ink:#0a0b0d;--soft:#5d6066;--line:#d9d9d5}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0b0d;--ink:#fff;--soft:#a0a4ab;--line:#26282c}.mark{filter:invert(1)}}
+:root{--bg:#f5f5f3;--ink:#0a0b0d;--soft:#55585e;--line:#0a0b0d26;--pad:clamp(24px,5vw,80px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0b0d;--ink:#fff;--soft:#b1b5bc;--line:#ffffff2e}.mark{filter:invert(1)}}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible{outline:2px solid;outline-offset:4px}
-.hero{position:relative;min-height:100svh;padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:crosshair}
-canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
-.mark{position:relative;height:34px;align-self:flex-start;pointer-events:none}
-h1{position:relative;font-size:clamp(46px,9vw,128px);line-height:1.02;letter-spacing:-.04em;font-weight:600;pointer-events:none}
-main{padding:clamp(72px,12vw,160px) clamp(24px,5vw,72px)}
-.say{max-width:20em;font-size:clamp(26px,3.6vw,46px);line-height:1.25;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
-.ko{margin-top:20px;color:var(--soft);font-size:19px;word-break:keep-all}
-ul{list-style:none;padding:0;margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
-li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
-li a:hover{padding-left:14px}
-li b{font-size:clamp(21px,2.3vw,30px);font-weight:600;letter-spacing:-.02em}
-li span{color:var(--soft)}
-footer{display:flex;flex-wrap:wrap;gap:12px 32px;padding:32px clamp(24px,5vw,72px) 48px}
-@media (max-width:640px){li a{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){li a{transition:none}}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.6 "Wanted Sans Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid;outline-offset:6px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+section,header,footer{padding:0 var(--pad)}
+header{min-height:100svh;padding-block:var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.mark{height:36px;align-self:flex-start}
+h1{font-size:clamp(46px,9.4vw,150px);line-height:1.02;letter-spacing:-.045em;font-weight:600;white-space:nowrap;user-select:none}
+h1 .row{display:block;overflow:hidden;padding:.06em .1em .16em 0;margin-bottom:-.16em}
+h1 i{display:inline-block;font-style:normal;white-space:pre}
+.say{min-height:190svh}
+.say div{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.say p:first-child{max-width:13em;font-size:clamp(34px,5.6vw,88px);line-height:1.1;letter-spacing:-.035em;font-weight:600}
+.say p:last-child{font:700 clamp(25px,3.5vw,56px)/1.32 "SUIT Variable","Wanted Sans Variable",sans-serif;letter-spacing:-.045em;word-break:keep-all}
+.work{padding-block:20svh}
+ul{list-style:none;padding:0;border-top:1px solid var(--line)}
+li a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 1em;gap:6px 32px;align-items:center;padding:clamp(22px,2.9vw,42px) 0;border-bottom:1px solid var(--line);transition:opacity .3s,padding .5s cubic-bezier(.2,.8,.2,1)}
+li b{font-size:clamp(28px,4.4vw,68px);line-height:1.1;font-weight:500;letter-spacing:-.035em;transition:font-weight .4s}
+li span{color:var(--ink);text-shadow:0 0 5px var(--bg),0 0 5px var(--bg),0 0 10px var(--bg),0 0 10px var(--bg);font-size:clamp(16px,1.3vw,20px);line-height:1.5}
+li svg{width:1em;font-size:clamp(20px,2.2vw,34px);transform:translateX(-.5em);opacity:0;transition:.4s}
+@media (hover:hover){
+ul:hover a{opacity:.35}ul a:hover{opacity:1;padding-left:clamp(8px,2vw,32px)}
+li a:hover b{font-weight:800}li a:hover svg{opacity:1;transform:none}}
+footer{min-height:100svh;padding-block:var(--pad);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:60px}
+.mail{font-size:clamp(25px,5.8vw,92px);line-height:1.1;letter-spacing:-.04em;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 .06em no-repeat;transition:background-size .6s cubic-bezier(.2,.8,.2,1)}
+.mail:hover{background-size:100% .06em}
+nav{display:flex;gap:28px}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+@media (max-width:700px){li a{grid-template-columns:1fr}li svg{display:none}}
+@media (prefers-reduced-motion:no-preference){
+h1 i{animation:rise 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*28ms + .15s) both}
+@keyframes rise{from{transform:translateY(115%)}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.say{min-height:100svh}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <canvas aria-hidden="true"></canvas>
+<canvas aria-hidden="true"></canvas>
+<header>
   <img class="mark" src="mark.png" alt="ClickAround">
-  <h1>Stay curious.<br>Click around.</h1>
+  <h1 aria-label="Stay curious. Click around."><span class="row" aria-hidden="true">Stay curious.</span><span class="row" aria-hidden="true">Click around.</span></h1>
 </header>
-<main>
-  <p class="say">We follow our curiosity and turn ideas into things people can use.</p>
-  <p class="ko" lang="ko">호기심에서 출발해, 아이디어를 누구나 쓸 수 있는 것으로 만듭니다.</p>
+<section class="say"><div>
+  <p>We follow our curiosity and turn ideas into things people can use.</p>
+  <p lang="ko">호기심에서 출발해<br>누구나 쓰는 것을 만듭니다.</p>
+</div></section>
+<section class="work">
   <ul>
     <li><a href="https://github.com/clickaround/portfolio-agent"><b>Portfolio Agent</b><span>Arranges your photos, drawings and brief into a professional portfolio.</span></a></li>
     <li><a href="https://github.com/clickaround/marketplace"><b>Marketplace</b><span>Skill packs for Claude Code that you add with one command.</span></a></li>
     <li><a href="https://github.com/clickaround/ffmpeg-toolkit"><b>FFmpeg Toolkit</b><span>Audio, subtitle and video editing.</span></a></li>
     <li><a href="https://github.com/clickaround/indie-hacker-playbook"><b>Indie Hacker Playbook</b><span>From idea validation to growth.</span></a></li>
   </ul>
-</main>
+</section>
 <footer>
-  <a href="mailto:clickaround8@gmail.com">clickaround8@gmail.com</a>
-  <a href="https://github.com/clickaround">GitHub</a>
-  <a href="https://bsky.app/profile/clickaround.bsky.social">Bluesky</a>
+  <a class="mail" href="mailto:clickaround8@gmail.com">clickaround8@gmail.com</a>
+  <nav><a href="https://github.com/clickaround">GitHub</a><a href="https://bsky.app/profile/clickaround.bsky.social">Bluesky</a></nav>
 </footer>
 <script>
-// Circles that share one point. A click moves the point there and they spread again.
-const hero = document.querySelector('.hero'), canvas = hero.querySelector('canvas'), g = canvas.getContext('2d')
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
 const still = matchMedia('(prefers-reduced-motion:reduce)'), dark = matchMedia('(prefers-color-scheme:dark)')
-let w, h, at = [.6, .74], start = 0, frame
-function draw(now) {
-  const t = still.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 1400)), grown = 1 - (1 - t) ** 4
-  const x = at[0] * w, y = at[1] * h, angle = Math.atan2(h * .42 - y, (at[0] > .72 ? .3 : 1.02) * w - x)
-  const step = Math.max(w, h) / 165 * grown, ink = dark.matches ? '255,255,255' : '10,11,13'
-  g.clearRect(0, 0, w, h)
-  g.lineWidth = 1
-  for (let k = 1; k <= 64; k++) {
-    const r = k * step
-    g.strokeStyle = `rgba(${ink},${.6 * (1 - k / 72) + .07})`
-    g.beginPath(); g.arc(x + Math.cos(angle) * r, y + Math.sin(angle) * r, r, 0, 7); g.stroke()
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+
+// Text: the title is split into letters, the statement into words.
+let count = 0
+for (const row of $$('h1 .row')) row.innerHTML = [...row.textContent].map(c => `<i style="--i:${count++}">${c}</i>`).join('')
+const letters = $$('h1 i').map(el => ({ el, weight: 600 }))
+const say = $('.say'), line = say.querySelector('p')
+line.innerHTML = line.textContent.split(' ').map(word => `<span>${word}</span>`).join(' ')
+const words = [...line.children, say.querySelector('[lang=ko]')]
+for (const a of $$('li a')) a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>')
+
+// Drawing: 90 rings that keep their identity while the page scrolls through four shapes.
+const RINGS = 90, SIDES = 200
+const vertex = `
+attribute vec2 v; uniform float time,stage,asp,grow,size,age; uniform vec2 point,mouse,hit; varying float alpha;
+const float PI=3.14159265;
+vec3 turn(vec3 p,float x,float y){float c=cos(y),s=sin(y);p=vec3(p.x*c+p.z*s,p.y,p.z*c-p.x*s);c=cos(x);s=sin(x);return vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);}
+vec4 shared(vec2 at,vec2 to,float u,float a){ // circles that share one point
+ float r=u*1.25*grow*(1.+.025*sin(time*.9-u*7.));vec2 d=normalize(to-at);
+ return vec4(at+d*r+r*vec2(cos(a),sin(a)),0.,.07+.62*(1.-u));}
+vec4 ball(float u,float a){ // a sphere of rings with a slow swell
+ float l=PI*u,wide=min(1.,asp),r=.8*wide*(1.+.07*sin(4.*a+l*3.+time)*sin(l));
+ vec3 p=turn(vec3(sin(l)*cos(a),cos(l),sin(l)*sin(a))*r,.95+mouse.y*.35,.5+mouse.x*.5+time*.12);
+ p.xy=vec2(p.x*cos(.5)-p.y*sin(.5),p.x*sin(.5)+p.y*cos(.5))*(1.+p.z*.25);
+ return vec4(p.xy+vec2(asp>1.?asp*.46:asp*.2,asp>1.?0.:.35),p.z,(asp>1.?.34:.2)*(1.+p.z));}
+vec4 water(float u,float a){ // ripples on water, seen at an angle
+ float r=u*2.6;vec3 p=turn(vec3(r*cos(a),.16*sin(r*8.-time*1.7)/(1.+r),r*sin(a)),1.02+mouse.y*.12,mouse.x*.2);
+ return vec4(p.xy*(1.+p.z*.22)+vec2(asp*.3,-.1),p.z,.2*(1.-u)+.04);}
+void main(){
+ float u=v.x,a=v.y; vec4 s0=shared(point,vec2(point.x>asp*.44?-asp*.4:asp*1.04,.16),u,a),s1=ball(u,a),s2=water(u,a),s3=shared(vec2(asp*.55,-.62),vec2(-asp*.2,.9),u,a);
+ float t=stage*1.35; vec4 p=mix(s0,s1,smoothstep(0.,1.,clamp(t-u*.35,0.,1.)));
+ p=mix(p,s2,smoothstep(0.,1.,clamp(t-1.35-u*.35,0.,1.)));p=mix(p,s3,smoothstep(0.,1.,clamp(t-2.7-u*.35,0.,1.)));
+ vec2 near=p.xy-mouse*vec2(asp,1.);p.xy+=near*.16*exp(-dot(near,near)*9.);
+ vec2 away=p.xy-hit;float d=length(away),front=(d-age*1.5)*7.,wave=exp(-front*front)*exp(-age*1.4);
+ p.xy+=away/max(d,.001)*wave*.13;
+ alpha=clamp(p.w+wave*.5,0.,1.);
+ gl_Position=vec4(p.x/asp,p.y,0.,1.);gl_PointSize=size;}`
+const fragment = `precision mediump float; varying float alpha; uniform vec3 ink; uniform float dot_;
+void main(){float a=alpha;if(dot_>.5)a=1.-smoothstep(.42,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(ink*a,a);}`
+const canvas = $('canvas'), gl = canvas.getContext('webgl', { antialias: true, premultipliedAlpha: true })
+let uniform, ratio = 1, asp = 1
+function build() {
+  const program = gl.createProgram()
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(type)
+    gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader)
   }
-  g.fillStyle = `rgb(${ink})`
-  g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill()
-  if (t < 1) frame = requestAnimationFrame(draw)
+  gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program) || 'The drawing could not start')
+  gl.useProgram(program)
+  const points = [0, 0]
+  for (let k = 1; k <= RINGS; k++) for (let i = 0; i < SIDES; i++) for (const j of [i, i + 1]) points.push(k / RINGS, j / SIDES * 2 * Math.PI)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.STATIC_DRAW)
+  const v = gl.getAttribLocation(program, 'v')
+  gl.enableVertexAttribArray(v); gl.vertexAttribPointer(v, 2, gl.FLOAT, false, 0, 0)
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  uniform = Object.fromEntries(['time', 'stage', 'asp', 'grow', 'size', 'age', 'point', 'mouse', 'hit', 'ink', 'dot_'].map(name => [name, gl.getUniformLocation(program, name)]))
 }
-function spread() { cancelAnimationFrame(frame); start = performance.now(); frame = requestAnimationFrame(draw) }
+if (gl) build()
+canvas.addEventListener('webglcontextlost', event => event.preventDefault())
+canvas.addEventListener('webglcontextrestored', build)
+
+const mouse = [0, 0], eased = [0, 0], point = [0, 0], goal = [0, 0]
+let cursor, hit = [0, 0], struck = -1e9, stage = 0, begun = performance.now(), moved = false, queued = false
+const world = (x, y) => [(x / innerWidth * 2 - 1) * asp, 1 - y / innerHeight * 2]
 function fit() {
-  const ratio = Math.min(devicePixelRatio, 2)
-  w = hero.clientWidth; h = hero.clientHeight
-  canvas.width = w * ratio; canvas.height = h * ratio
-  g.setTransform(ratio, 0, 0, ratio, 0, 0)
-  cancelAnimationFrame(frame); frame = requestAnimationFrame(draw)
+  ratio = Math.min(devicePixelRatio, 2); asp = canvas.clientWidth / canvas.clientHeight
+  canvas.width = canvas.clientWidth * ratio; canvas.height = canvas.clientHeight * ratio
+  gl?.viewport(0, 0, canvas.width, canvas.height)
+  if (!moved) { goal[0] = asp * (asp > 1 ? .24 : .1); goal[1] = asp > 1 ? -.44 : -.3; point[0] = goal[0]; point[1] = goal[1] }
+  wake()
 }
-hero.addEventListener('click', event => {
-  const box = hero.getBoundingClientRect()
-  at = [(event.clientX - box.left) / w, (event.clientY - box.top) / h]
-  spread()
+function frame(now) {
+  queued = false
+  const calm = still.matches, ease = calm ? 1 : .07
+  let to = 0
+  for (const el of [say, $('.work'), $('footer')]) to += clamp((innerHeight * .95 - el.getBoundingClientRect().top) / (innerHeight * .85))
+  stage += (to - stage) * (calm ? 1 : .1)
+  for (const i of [0, 1]) { eased[i] += ((calm ? 0 : mouse[i]) - eased[i]) * ease; point[i] += (goal[i] - point[i]) * ease }
+  // The statement lights up word by word while it is pinned.
+  const read = calm ? 1 : clamp(-say.getBoundingClientRect().top / (say.offsetHeight - innerHeight) * 1.35 + .12)
+  words.forEach((word, i) => word.style.opacity = .16 + .84 * clamp(read * (words.length + 1) - i))
+  // Letters grow heavier near the cursor.
+  if (cursor && !calm && scrollY < innerHeight) {
+    const boxes = letters.map(({ el }) => el.getBoundingClientRect())
+    letters.forEach((letter, i) => {
+      const box = boxes[i], d = Math.hypot(cursor[0] - box.x - box.width / 2, cursor[1] - box.y - box.height / 2)
+      letter.weight += (600 + 400 * Math.exp(-((d / (innerWidth * .11)) ** 2)) - letter.weight) * .14
+      letter.el.style.fontWeight = Math.round(letter.weight)
+    })
+  }
+  if (gl && !gl.isContextLost()) {
+    const grown = calm ? 1 : 1 - (1 - clamp((now - begun) / 2000)) ** 4
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.uniform1f(uniform.time, calm ? 0 : now / 1000 % 3600); gl.uniform1f(uniform.stage, stage); gl.uniform1f(uniform.asp, asp)
+    gl.uniform1f(uniform.grow, grown); gl.uniform1f(uniform.age, calm ? 99 : Math.min(99, (now - struck) / 1000)); gl.uniform1f(uniform.size, 16 * ratio * (1 - .65 * clamp(1 - Math.abs(stage - 2))))
+    gl.uniform2fv(uniform.point, point); gl.uniform2fv(uniform.mouse, eased); gl.uniform2fv(uniform.hit, hit)
+    gl.uniform3fv(uniform.ink, dark.matches ? [1, 1, 1] : [.04, .043, .05])
+    gl.uniform1f(uniform.dot_, 0); gl.drawArrays(gl.LINES, 1, RINGS * SIDES * 2)
+    gl.uniform1f(uniform.dot_, 1); gl.drawArrays(gl.POINTS, 0, 1)
+  }
+  if (!calm) wake()
+}
+function wake() { if (!queued) { queued = true; requestAnimationFrame(frame) } }
+addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch') return
+  cursor = [event.clientX, event.clientY]
+  mouse[0] = event.clientX / innerWidth * 2 - 1; mouse[1] = 1 - event.clientY / innerHeight * 2
 })
-dark.addEventListener('change', fit)
-addEventListener('resize', fit)
-fit(); spread()
+addEventListener('click', event => {
+  if (event.target.closest('a') || !event.detail) return
+  hit = world(event.clientX, event.clientY); struck = performance.now()
+  if (stage < .5) { [goal[0], goal[1]] = hit; moved = true }
+  wake()
+})
+addEventListener('resize', fit); addEventListener('scroll', wake, { passive: true })
+dark.addEventListener('change', wake); still.addEventListener('change', wake)
+fit()
 </script>
 </body>
 </html>
