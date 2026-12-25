@@ -44,7 +44,7 @@ li a:hover b{font-weight:800}li a:hover svg{opacity:1;transform:none}}
 footer{min-height:100svh;padding-block:var(--pad);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:60px}
 .mail{font-size:clamp(23px,3.1vw,50px);line-height:1.1;letter-spacing:-.04em;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 .06em no-repeat;transition:background-size .6s cubic-bezier(.2,.8,.2,1)}
 .mail:hover{background-size:100% .06em}
-nav{display:flex;gap:28px}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+nav{display:flex;flex-wrap:wrap;gap:12px 28px}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
 @media (max-width:700px){li a{grid-template-columns:1fr}li svg{display:none}}
 @media (prefers-reduced-motion:no-preference){
 h1 i{animation:rise 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*28ms + .15s) both}
